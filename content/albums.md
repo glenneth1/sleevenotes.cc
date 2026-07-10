@@ -21,3 +21,5 @@ author: Glenn Thompson
 [bdrmm - microtonic](bdrmm-microtonic) - Hull's shoegaze innovators evolve into hypnotic electronic territories while keeping their emotional core intact.
 
 [Pye Corner Audio - More Songs About The Sun](pyecorneraudio-sun) - A solar sequel that refuses to sit still, blending balearic warmth with analogue electronics and shoegaze guitar.
+
+[Boards of Canada - Inferno](boards-of-canada-inferno) - Thirteen years later, the hexagon opens again. A dark, occult-tinged masterpiece of hauntology.

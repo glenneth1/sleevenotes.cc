@@ -70,6 +70,74 @@
 ;;; Internal link rewriting — convert <a href> to Fluxion actions
 ;;; -------------------------------------------------------
 
+;;; -------------------------------------------------------
+;;; Dynamic album review list
+;;; -------------------------------------------------------
+
+(defun parse-album-links (markdown-body)
+  "Parse the albums markdown body and return a list of (slug description) pairs.
+Each link is expected to be in the format [Title](slug) - description."
+  (let ((results nil))
+    (cl-ppcre:do-register-groups (slug desc)
+        ("\\]\\(([^)]+)\\)\\s*-\\s*(.+)" markdown-body)
+      (push (cons slug (string-trim '(#\Space #\Return #\Tab) desc)) results))
+    (nreverse results)))
+
+(defun format-review-date (date-str)
+  "Format a date string like '2026-07-10 18:15' as '10 JUL 2026'."
+  (let ((parts (uiop:split-string date-str :separator " ")))
+    (when parts
+      (let ((date-parts (uiop:split-string (first parts) :separator "-")))
+        (when (>= (length date-parts) 3)
+          (let ((year (first date-parts))
+                (month (second date-parts))
+                (day (third date-parts)))
+            (let ((month-names #("JAN" "FEB" "MAR" "APR" "MAY" "JUN"
+                                 "JUL" "AUG" "SEP" "OCT" "NOV" "DEC")))
+              (let ((mon-idx (parse-integer month :junk-allowed t)))
+                (when (and mon-idx (>= mon-idx 1) (<= mon-idx 12))
+                  (format nil "~A ~A ~A"
+                          (if (= (length day) 1) (format nil "0~A" day) day)
+                          (aref month-names (1- mon-idx))
+                          year))))))))))
+
+(defun generate-albums-list-html ()
+  "Generate HTML for the albums page with review dates, sorted newest first.
+Reads the albums.md page to get the list of review slugs and descriptions,
+then looks up each review's date from the page registry."
+  (let* ((albums-page (get-page "albums"))
+         (links (when albums-page (parse-album-links (page-markdown-body albums-page))))
+         (entries nil))
+    (dolist (link links)
+      (let* ((slug (car link))
+             (desc (cdr link))
+             (review-page (get-page slug))
+             (date (when review-page (page-date review-page)))
+             (title (when review-page (page-title review-page))))
+        (push (list slug title desc date) entries)))
+    (setf entries (sort entries
+                        (lambda (a b)
+                          (let ((da (third (assoc "date" (list (list "date" (fourth a))) :test #'string-equal)))
+                                (db (third (assoc "date" (list (list "date" (fourth b))) :test #'string-equal))))
+                            (declare (ignore da db))
+                            (string> (or (fourth a) "") (or (fourth b) ""))))))
+    (spinneret:with-html-string
+      (:h2 :class "card-heading" "Albums I've Been Listening To")
+      (dolist (entry entries)
+        (let ((slug (first entry))
+              (title (second entry))
+              (desc (third entry))
+              (date (fourth entry)))
+          (:p :class "review-item"
+              (when date
+                (:span :class "review-date" (or (format-review-date date) date)))
+              (:a :href (format nil "/~A" slug)
+                  :data-on-click "/action/app-shell/navigate"
+                  :data-param-slug slug
+                  (or title slug))
+              (when desc
+                (:span :class "review-desc" (format nil " - ~A" desc)))))))))
+
 (defun fluxionize-links (html)
   "Convert internal <a href> links to use data-on-click for SSE navigation.
 External links (http://, https://, mailto:, etc.) are left unchanged.
@@ -192,7 +260,8 @@ Handles both absolute (/slug) and relative (slug) internal links."
 
 (defun make-content-page-for-slug (slug)
   "Create a content-page component populated from the page with SLUG.
-Returns a not-found-page if the slug doesn't exist."
+Returns a not-found-page if the slug doesn't exist.
+For the 'albums' page, dynamically generates a sorted review list with dates."
   (let ((page (get-page slug)))
     (if page
         (let ((cp (make-instance 'content-page)))
@@ -200,7 +269,10 @@ Returns a not-found-page if the slug doesn't exist."
                 (content-page-title cp) (page-title page)
                 (content-page-author cp) (page-author page)
                 (content-page-date cp) (page-date page)
-                (content-page-html cp) (page-html-body page))
+                (content-page-html cp)
+                (if (string= slug "albums")
+                    (generate-albums-list-html)
+                    (page-html-body page)))
           cp)
         (make-instance 'not-found-page))))
 
