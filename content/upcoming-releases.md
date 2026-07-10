@@ -1,121 +1,63 @@
 title: upcoming-releases
-date: 2024-11-04 12:00
+date: 2026-07-10 20:00
 tags: upcoming, releases
 author: Glenn Thompson
 ---
 
-# Upcoming Releases [2024]
+# Upcoming Releases [2026]
 
-## November 2024
+## July 2026
 
-- 01-Nov   | Beardfish         | Songs For Beating Hearts
-- 01-Nov   | Bilby             | Heavy Fines, Loss Of Licence
-- 01-Nov   | CHARLOT           | Lost Like Alice
-- 01-Nov   | Chase Atlantic    | LOST IN HEAVEN|
-- 01-Nov   | Cliudy jane       | Crazy Woman
-- 01-Nov   | DC Salas          | To The Places I Call(ed) Home
-- 01-Nov   | Flower Face       | Girl Prometheus
-- 01-Nov   | Haley Heynderickx | Seed of a Seed
-- 01-Nov   | Porcelain Pie     | Help Yourself
-- 05 Nov | Blueprint | Chamber Music II
-- 08 Nov | Man/Woman/Chainsaw | Eazy Peaz
-- 08 Nov | Bad Astronaut | Untethered
-- 08 Nov | BoyWithUke | Burnout
-- 08 Nov | Claire Rousay | The Bloody Lady
-- 08 Nov | Our Girl | The Good Kind
-- 08 Nov | Thank | I Have A Physical Body That Can Be Harmed
-- 09 Nov | Ellie Gowers | You, the Passenger
-- 15 Nov | Becky And The Birds | Only music makes me cry now
-- 15 Nov | Carlita | Sentimental
-- 15 Nov | Clara Luciani | Mon sang
-- 15 Nov | Dwight Yoakam | Brighter Days
-- 15 Nov | Fazerdaze | Soft Power
-- 15 Nov | Gwen Stefani | Bouquet
-- 15 Nov | Jagged Baptist Club | Physical Surveillance
-- 15 Nov | Michael Kiwanuka | Small Changes
-- 22 Nov | Warhaus | Karaoke Moon
-- 22 Nov | Blisspoint | DOG
-- 22 Nov | Carcrasher | Nokay
-- 22 Nov | Coilguns | Odd Love
-- 22 Nov | Father John Misty | Mahashmashana
-- 22 Nov | Fellowship | The Skies Above Eternity
-- 22 Nov | Poppy Ajudha | Poppy
-- 23 Nov | Dissent | A Thirst For More
-- 27 Nov | Eve | Under Blue
-- 29 Nov | Crippled Black Phoenix | Horrific Honorifics Number Two​(​2)
+- 10 Jul | Ebbb | Shallow Hits | Ninja Tune
+- 10 Jul | Xiu Xiu | ERASERHEAD XIU XIU | Polyvinyl
+- 10 Jul | Daydream Plus | Second Last Day of Summer | Run For Cover
+- 10 Jul | The Xcerts | i think i want to go home now | FLG
+- 17 Jul | Yard Act | You're Gonna Need A Little Music | Island
+- 31 Jul | Opus Kink | The Sweet Goodbye | So Recordings
 
-## January 2025
+## August 2026
 
-- 10 Jan | Franz Ferdinand | The Human Fear
-- 10 Jan | Zzzahara | Spiral Your Way Out | Lex Records
-- 10 Jan | Lambrini Girls | Who Let The Dogs Out | City Slang
-- 17 Jan | David Gray | Dear Life
-- 24 Jan | Flipturn | Burnout Days
-- 24 Jan | Vukovi | My God Has Got A Gun
-- 24 Jan | DITZ | Never Exhale | Republic of Music / Domino
-- 24 Jan | Ten Fe | Still in Love
-- 25 Jan | Young Knives | Landfill | Gadzook
-- 31 Jan | Circa Waves | Death & Love
-- 31 Jan | Manic Street Preachers | Critical Thinking | Columbia
+- 07 Aug | Citizen | Halcyon Blues | Run For Cover
+- 07 Aug | DMA's | DMA's | I OH YOU
+- 07 Aug | Man/Woman/Chainsaw | Cannonball | Fiction
+- 07 Aug | Really Good Time | Affirmations
+- 07 Aug | Wealthy Women | Children
+- 07 Aug | Mystery Jets | A Hole To See The Sky Through
+- 07 Aug | Ceremony | Tell Me Your Dream | Relapse
+- 07 Aug | Slow Fiction | dollhouse | Tight Knit
+- 14 Aug | Hovvdy | Big World | Arts & Crafts
+- 14 Aug | Nina Winder-Lind | Wild Love | Transgressive
+- 20 Aug | Silica Gel | Ballad of You
+- 21 Aug | Westside Cowboy | It Goes On | Island
+- 21 Aug | Grandmas House | Baby You're A Winner | Brace Yourself
+- 21 Aug | Squirrel Flower | Say a Prayer to the Gods of Getting Going | Polyvinyl
+- 21 Aug | Brennan Wedl | Brennan Wedl | ANTI-
+- 28 Aug | Dinosaur Jr | There Near | Jagjaguwar
+- 28 Aug | Interpol | This Mirror Weighs a Ton | Partisan
+- 28 Aug | Tiny Habits | Keepers | Mom+Pop
 
-## February 2025
+## September 2026
 
-- 01 Feb | Saint Motel | Symphony In The Sky
-- 07 Feb | Johnnyswim | When The War Is Over
-- 14 Feb | The Wombats | Oh! The Ocean | AWAL
-- 14 Feb | Bartees Strange | Horror
-- 14 Feb | Dark Floyd | I Need Your Love Right Now
-- 14 Feb | Art D'Ecco | Serene Demon | Paper Bag
-- 21 Feb | Sam Fender | People Watching | Polydor
-- 21 Feb | The Murder Capital | Blindness | Human Season
-- 21 Feb | The Lottery Winners | KOKO
-- 21 Feb | The Sherlocks | Everything Must Make Sense
-- 21 Feb | Rum Jungle | Recency But
-- 21 Feb | Abdomen | Yes, I Don't Know | FatCat
-- 28 Feb | Hachiku | The Joys of Being Pure at Heart
-- 28 Feb | Matilda Mann | Roxwell
-- 28 Feb | Sports Team | Boys These Days
-- 28 Feb | Bdrmm | Microtonic | Rock Action
+- 11 Sep | Brian Fallon | Not Bad For New Jersey | Lesser Known
+- 18 Sep | Bloc Party | Anatomy Of A Brief Romance | cOnTAGIOUS LTD
+- 18 Sep | Beabadoobee | Pylon | Dirty Hit
+- 18 Sep | This Is Lorelei | The Singer in My Band | Matador
+- 18 Sep | Tokyo Tea Room | Feel Forever | Nice Guys
+- 25 Sep | Nothing But Thieves | Stray Dogs | RCA/Sony
+- 25 Sep | 7ebra | How To Land a Plane | PNKSLM
+- 25 Sep | Julia Jacklin | The Gem | 4AD
+- 25 Sep | Gurriers | Nobody's Coming To Save You | PIAS
 
-## March 2025
+## October 2026
 
-- 07 Mar | Divorce | Drive to Goldenhammer | Gravity / Capitol
-- 07 Mar | The Cat Empire | Bird In Paradise
-- 07 Mar | Moreish Idols | All In The Game | Speedy Wunderground
-- 07 Mar | Clara Mann | Rift | state51
-- 07 Mar | Bob Mould | Here We Go Crazy | Rise
-- 07 Mar | Melin Melyn | Mill On The Hill
-- 07 Mar | Pale Blue Eyes | New Place | Broadcasting
-- 14 Mar | Courting | Lust For Life | Lower Third
-- 21 Mar | My Morning Jacket | is | ATO
-- 21 Mar | The Horrors | Night Life
-- 28 Mar | Lucy Dacus | Forever Is A Feeling | Matador
-- 28 Mar | Somebody's Child | When Youth Fades Away | Frenchkiss
-- 28 Mar | Girlpuppy | Sweetness | Captured Tracks
-- 28 Mar | Great-Grandpa | Patience, Moonbeam | Run For Cover
-- 28 Mar | Perfume Genius | Glory | Matador
-- 28 Mar | Sam Akpro | Evenfall | ANTI-
+- 02 Oct | Blossoms | Songs From The Wedding Cake | ODD SK
+- 02 Oct | Twin Atlantic | Separation From The Animals | Dance To The Radio
+- 09 Oct | Bodega | All Inside Aquarium | Chrysalis
+- 16 Oct | Sadurn | The Underworld | Run For Cover
+- 30 Oct | The Big Moon | Forever | Fiction
+- 30 Oct | Disgusting Sisters | Skin & Blisters | Source
 
-## April 2025
+## November 2026
 
-- 04 Apr | Black Country New Road | Forever Howlong | Ninja Tune
-- 04 Apr | Craig Finn | Always Been | Tamarac / Thirty Tigers
-- 04 Apr | Djo | The Crux | AWAL
-- 04 Apr | Bako | Dreaming Again | Pinch
-- 11 Apr | Cassia | everyone, outside | BMG
-- 14 Apr | Tiernan | The Ribbon Songs | Untitled Recs
-- 18 Apr | Tunde Adebimpe | Thee Black Boltz | Subpop
-- 18 Apr | Julien Baker & TORRES | Send a Prayer My Way | Matador
-- 25 Apr | Blue Cactus | Believer | Sleepy Cat
-- 25 Apr | Prima Queen | The Price | Submarine Cat
-
-## May 2025
-
-- 02 May | Låpsley | I'm a hurricane I'm a woman in love | Her Own Recordings
-- 02 May | Press Club | To All the Ones that I Love | Cargo
-- 02 May | BLONDSHELL | If You Asked For A Picture | Partisan
-- 02 May | Eli Keszler | Eli Keszler | LUCKYME
-- 02 May | Car Seat Headrest | The Scholars | Rock Action
-- 09 May | Spacey Jane | If That Makes Sense | Concord
-- 09 May | Mark Pritchard & Thom Yorke | Tall Tales | Warp
-- 30 May | Matt Berninger | Get Sunk | Book /Concord
+- 06 Nov | Do Nothing | Friend World | Submarine Cat
+- 06 Nov | Library Card | Peeling An Orange In Just One Go | AT EASE
