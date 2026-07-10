@@ -1,8 +1,7 @@
 /* Sleevenotes.cc — Modern light theme with purple accents
-   Inspired by Strata/Cloak design tokens approach.
-   Fonts: Inter (UI), Merriweather (body/content) */
+   Clean, modern sans-serif typography throughout. */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* ------------------------------------------------------------------ */
 /* Design tokens                                                        */
@@ -40,7 +39,7 @@
   --radius-xl:  20px;
 
   --font-ui:   'Inter', system-ui, -apple-system, sans-serif;
-  --font-body: 'Merriweather', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --rail-w-left:  260px;
@@ -269,8 +268,9 @@ a:hover { color: var(--accent-hover); }
 .card-body {
   padding: 2rem;
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
   color: var(--text-primary);
 }
 
