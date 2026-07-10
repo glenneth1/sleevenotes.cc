@@ -19,3 +19,5 @@ author: Glenn Thompson
 [The Weather Station - Humanhood](weatherstation) - A bold exploration of human experience, weaving sophisticated pop with avant-garde sensibilities while finding beauty in life's contrasts.
 
 [bdrmm - microtonic](bdrmm-microtonic) - Hull's shoegaze innovators evolve into hypnotic electronic territories while keeping their emotional core intact.
+
+[Pye Corner Audio - More Songs About The Sun](pyecorneraudio-sun) - A solar sequel that refuses to sit still, blending balearic warmth with analogue electronics and shoegaze guitar.
