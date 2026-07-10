@@ -46,7 +46,7 @@ SERVER defaults to :hunchentoot (use :woo if libev is available)."
     (lambda () (make-instance 'app-shell)))
 
   ;; Start the server with the router (debug nil to prevent debugger killing process)
-  (start *app* (router-handler *router*) :port port :debug nil)
+  (start *app* (router-handler *router*) :port port :debug nil :address "0.0.0.0")
 
   (format t "~%Sleevenotes.cc running at http://localhost:~D~%" port)
   *app*)
