@@ -1,0 +1,21 @@
+title: Albums
+date: 2024-11-01 10:00
+tags: albums, reviews
+author: Glenn Thompson
+---
+
+# Albums I've Been Listening To
+
+[Porridge Radio - Clouds In The Sky They Will Always Be There For Me](porridgeradio) - A raw, emotional journey that balances heartbreak, rage, and hope with mesmerizing intensity.
+
+[Lykke Li - Eyeye](lykkeeye) - n evocative journey through love, obsession, and the haunting loops of the human heart.
+
+[Halsey - The Great Impersonator](halseyimp) - Ambitiously explores the sounds of pop legends but struggles to fully capture their magic.
+
+[Primal Scream - Come Ahead](primalhead) - funk meets punk, with grenades in the trunk.
+
+[Kim Deal - Nobody Loves You More](dealmore) - Nobody Loves You More, is a masterful evolution of her sound, blending personal loss, creative exploration, and timeless alt-rock brilliance.
+
+[The Weather Station - Humanhood](weatherstation) - A bold exploration of human experience, weaving sophisticated pop with avant-garde sensibilities while finding beauty in life's contrasts.
+
+[bdrmm - microtonic](bdrmm-microtonic) - Hull's shoegaze innovators evolve into hypnotic electronic territories while keeping their emotional core intact.

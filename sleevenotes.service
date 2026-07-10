@@ -1,0 +1,16 @@
+[Unit]
+Description=Sleevenotes.cc music blog site
+After=network.target
+
+[Service]
+Type=simple
+User=glenn
+Group=glenn
+WorkingDirectory=/home/glenn/SourceCode/sleevenotes.cc
+ExecStart=/home/glenn/SourceCode/sleevenotes.cc/sleevenotes
+Restart=on-failure
+RestartSec=5
+Environment=SBCL_HOME=/usr/local/lib/sbcl
+
+[Install]
+WantedBy=multi-user.target
