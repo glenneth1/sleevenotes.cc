@@ -23,3 +23,7 @@ author: Glenn Thompson
 [Pye Corner Audio - More Songs About The Sun](pyecorneraudio-sun) - A solar sequel that refuses to sit still, blending balearic warmth with analogue electronics and shoegaze guitar.
 
 [Boards of Canada - Inferno](boards-of-canada-inferno) - Thirteen years later, the hexagon opens again. A dark, occult-tinged masterpiece of hauntology.
+
+[Yard Act - You're Gonna Need A Little Music](yard-act-little-music) - Third time lucky, the Leeds quartet meld wonky piano with bulky garage-rock and find their truest form.
+
+[Tricky - Different When It's Silent](tricky-different-when-its-silent) - Fifteen albums in, the Bristol maverick picks up a guitar and channels grief into his most urgent record in years.
