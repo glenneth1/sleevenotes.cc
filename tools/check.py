@@ -62,7 +62,9 @@ with sync_playwright() as pw:
             page.evaluate("Promise.all([...document.images].map(i => {i.loading='eager';return i.decode()}))")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, path)
         page.goto(BASE + "/")
-        page.locator(".button").click()
+        expect(page.get_by_role("link", name="Join the conversation")).to_have_attribute(
+            "href", "https://web.libera.chat/#paren.works")
+        page.get_by_role("link", name="Read the review").click()
         expect(page).to_have_url(BASE + max(reviews, key=reviews.get))
         page.get_by_role("link", name="Albums", exact=True).click()
         check_catalogue(page)
