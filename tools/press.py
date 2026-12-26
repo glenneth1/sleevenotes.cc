@@ -87,9 +87,10 @@ def sleeve(index, name, bg, fg, accent, style):
     design.putpalette([int(c[i:i+2],16) for c in [bg,fg,accent] for i in [1,3,5]])
     img = design.convert("RGB")
     d = ImageDraw.Draw(img)
-    d.text((53,41), "S L E E V E N O T E S    /    A L B U M   R E V I E W", fg,
-           font=font("ibm-plex-mono", 19))
-    d.text((907,41), "STEREO", fg, font=font("ibm-plex-mono", 21), anchor="ra")
+    caption = font("manrope", 23)
+    caption.set_variation_by_axes([700])
+    d.text((53,41), "SLEEVENOTES   /   ALBUM REVIEW", fg, font=caption)
+    d.text((907,41), "STEREO", fg, font=caption, anchor="ra")
     d.line((53,82,907,82), fg, 3)
     label = font("barlow-condensed", 180)
     size = min(180,int(180*846/d.textlength(name.upper(),label)))
