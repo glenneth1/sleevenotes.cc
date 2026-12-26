@@ -33,6 +33,7 @@
       (lambda (&rest args) (declare (ignore args)) (setf *stopping* t))))
   (unwind-protect
        (progn
-         (start-site :port (parse-integer (or (uiop:getenv "PORT") "6001")))
+         (start-site :port (parse-integer (or (uiop:getenv "PORT") "6001"))
+                     :address (or (uiop:getenv "SLEEVENOTES_ADDRESS") "127.0.0.1"))
          (loop until *stopping* do (sleep .25)))
     (stop-site)))

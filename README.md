@@ -17,6 +17,8 @@ PORT=6001 ./sleevenotes
 ```
 
 The executable listens on loopback at http://127.0.0.1:6001 by default.
+For a reverse proxy on a container bridge, set `SLEEVENOTES_ADDRESS` to
+the host's bridge address and `PORT` to the proxy's upstream port.
 Set `SLEEVENOTES_BUILD` at build time for a different output path.
 Always run the binary from the directory containing `content/` and `static/`.
 The server uses Fluxion's Hunchentoot transport, router, static file handler
