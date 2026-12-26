@@ -4,6 +4,13 @@ A music blog and review site built with Common Lisp, [Fluxion](https://github.co
 and an in-memory [Kairos](https://github.com/parenworks/kairos) catalogue.
 The editorial source is Markdown. No database service or browser session is required.
 
+## Community and support
+
+[Join the conversation](https://web.libera.chat/#paren.works) in **#paren.works on Libera.Chat**.
+Ask about the Common Lisp behind Sleevenotes, independent publishing or
+something you're building. No installation required. Report website bugs
+on [GitHub Issues](https://github.com/glenneth1/sleevenotes.cc/issues).
+
 ## Running locally
 
 From the project root with SBCL and Quicklisp, use sibling checkouts

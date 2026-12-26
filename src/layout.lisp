@@ -87,6 +87,7 @@
          (:main :id "main" (:raw body))
          (:footer
            (:a :href "/index" "About Sleevenotes")
+           (:a :href "https://web.libera.chat/#paren.works" "#paren.works on Libera.Chat")
            (:a :href (format nil "mailto:~A" *site-email*) *site-email*)
            (:span (format nil "Copyright ~A ~A" (nth-value 5 (get-decoded-time)) *site-author*))))))))
 
@@ -136,7 +137,14 @@
          (:div :class "kicker" "From the inner sleeve")
          (:h2 (:a :href "/beyond-the-sleeve" "Beyond the Sleeve " (:raw "&#8599;")))
          (:p "What we lost when the music became invisible.")
-         (:a :href "/musings" "Read more musings"))))))
+         (:a :href "/musings" "Read more musings"))
+       (:section :id "community"
+         (:div :class "kicker" "Behind Sleevenotes")
+         (:h2 "Join the conversation.")
+         (:p "We build our software in the open. Come and talk to us about Common Lisp, Emacs, our projects, or something you're building yourself.")
+         (:p (:strong "#paren.works on Libera.Chat") " / No installation required.")
+         (:a :class "button" :href "https://web.libera.chat/#paren.works"
+           "Join the conversation " (:span :aria-hidden "true" (:raw "&#8594;"))))))))
 
 (defun albums-page (&optional year)
   (let* ((albums (album-list year))

@@ -80,6 +80,9 @@ header nav{gap:clamp(.8rem,2vw,1.65rem);padding-top:.35rem}
 .essay h2{font-size:clamp(2.2rem,4.4vw,3.55rem);margin:.4em 0 .15em}
 .essay h2 a{text-decoration:none}
 .essay p{font-size:1.3rem;font-style:italic;margin-bottom:1rem}
+#community{border-top:1px solid var(--line);padding:2rem 0;font:500 .9rem/1.6 var(--sans)}
+#community h2{font:700 clamp(2rem,4vw,3rem)/1 var(--headline);text-transform:uppercase;margin:.5rem 0}
+#community p{max-width:62ch;margin:.7rem 0}
 footer{padding:1.25rem 0 2.25rem;border-top:3px solid}
 footer span{margin-left:auto}
 .catalogue,.liner,.insert{padding:3.2rem 0 4rem}
@@ -172,7 +175,7 @@ input::placeholder{color:#635f53}
   .controls nav{display:grid;grid-template-columns:1fr 1fr}
 }
 @media print{
-  .sleeve,header nav,.skip,.neighbours,.controls,footer{display:none}
+  .sleeve,header nav,.skip,.neighbours,.controls,footer,#community{display:none}
   .liner{display:block}
   .prose{font-size:12pt;max-width:none}
 }
