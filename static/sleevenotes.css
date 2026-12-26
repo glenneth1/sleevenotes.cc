@@ -52,7 +52,8 @@ header nav{gap:clamp(.8rem,2vw,1.65rem);padding-top:.35rem}
   font:700 clamp(3.4rem,7.8vw,6.3rem)/.95 var(--headline);letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
 .feature h1{margin:.13em 0 .15em;overflow-wrap:anywhere}
 .album-title{font:italic 470 clamp(1.65rem,3.1vw,2.55rem)/1.04 News,serif;letter-spacing:-.045em;text-wrap:balance}
-.blurb{max-width:38ch;margin:1.1rem 0 1.35rem;font-size:1.07rem;line-height:1.4}
+.blurb,.track .summary,.prose{font-family:var(--sans)}
+.blurb{max-width:41ch;margin:1.1rem 0 1.35rem;font-size:.97rem;line-height:1.52}
 .read{justify-content:start;gap:1.3rem}
 .button{display:inline-flex;align-items:center;gap:1rem;background:var(--ink);color:var(--paper);padding:.65rem 1rem .7rem}
 .button span{font:1.27rem/1 var(--sans);color:#ff7747}
@@ -68,7 +69,7 @@ header nav{gap:clamp(.8rem,2vw,1.65rem);padding-top:.35rem}
 .track-title{display:flex;align-items:baseline;column-gap:1.1rem;flex-wrap:wrap}
 .track strong{font-size:1.42rem;line-height:1.1}
 .track em{font-size:1.15rem;letter-spacing:-.03em}
-.track .summary{display:block;flex-basis:100%;margin-top:.25rem;max-width:72ch;font-size:.9rem;line-height:1.35}
+.track .summary{display:block;flex-basis:100%;margin-top:.25rem;max-width:72ch;font-size:.86rem;line-height:1.48}
 .matrix,.arrow{color:var(--stamp)}
 .arrow{font:1.25rem var(--sans);justify-self:end}
 .essay{position:relative;overflow:hidden;border-block:1px solid;isolation:isolate;margin:3rem 0;
@@ -92,11 +93,11 @@ input::placeholder{color:#635f53}
 .liner{display:grid;align-items:start;grid-template-columns:32% 1fr;gap:7%}
 .sleeve{position:sticky;top:3rem;margin-top:.8rem}
 .sleeve-caption{padding:2rem 0 .75rem}
-.prose{max-width:34rem;margin-inline:auto;min-width:0;font-size:1.08rem;line-height:1.58;overflow-wrap:anywhere}
+.prose{max-width:34rem;margin-inline:auto;min-width:0;font-size:.97rem;line-height:1.7;overflow-wrap:anywhere}
 .liner .prose{margin-left:0}
 .byline{padding-bottom:.55rem;border-bottom:1px solid var(--ink);color:var(--stamp)}
 .prose h1{font-size:clamp(2.4rem,4.5vw,3.55rem);margin:.42em 0 .5em}
-.prose h2{font:italic 480 1.42em/1.13 News,serif;letter-spacing:-.04em;margin:1.2em 0 .8em}
+.prose h2{font:600 1.32em/1.28 var(--sans);letter-spacing:-.025em;margin:1.2em 0 .8em;text-wrap:balance}
 .prose h1+h2{margin-top:0}
 .prose p,.prose li{margin-bottom:.85em}
 .prose a{color:var(--stamp)}
@@ -160,7 +161,7 @@ input::placeholder{color:#635f53}
   .sleeve .jacket{width:68%;max-width:300px;margin:auto}
   .sleeve-caption{text-align:center;padding:1.2rem 0 0}
   .sleeve>a{display:none}
-  .prose{font-size:1.05rem;width:100%}
+  .prose{width:100%}
   .insert,.catalogue{padding:2rem 0}
   .controls nav{gap:.4rem .8rem}
   footer{gap:.8rem}
