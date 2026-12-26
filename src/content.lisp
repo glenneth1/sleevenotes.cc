@@ -87,29 +87,25 @@ Handles: title, author, date, tags (comma-separated)."
   "Extract slug from filename, e.g. /path/to/favourites.md -> favourites."
   (pathname-name pathname))
 
+(defvar *root* (asdf:system-source-directory "sleevenotes"))
+(defvar *pages* (make-hash-table :test 'equal))
+
 (defun content-dir ()
-  "Return the content directory path."
-  (asdf:system-relative-pathname "sleevenotes" "content/"))
+  (merge-pathnames "content/" *root*))
 
 (defun load-page (filepath)
   "Load a single markdown file into a PAGE struct."
-  (let* ((content (uiop:read-file-string filepath))
-         (slug (slug-from-filename filepath))
-         (fm-raw (multiple-value-bind (fm body) (split-frontmatter content)
-                   (declare (ignore body))
-                   fm))
-         (body (multiple-value-bind (fm body) (split-frontmatter content)
-                 (declare (ignore fm))
-                 body))
-         (fm (parse-frontmatter fm-raw)))
-    (make-page :slug slug
-               :title (or (cdr (assoc :title fm)) slug)
-               :author (or (cdr (assoc :author fm)) "Glenn Thompson")
-               :date (or (cdr (assoc :date fm)) "")
-               :tags (or (cdr (assoc :tags fm)) nil)
-               :markdown-body body
-               :html-body (render-markdown body)
-               :filepath filepath)))
+  (multiple-value-bind (header body) (split-frontmatter (uiop:read-file-string filepath))
+    (let ((slug (slug-from-filename filepath))
+          (fm (parse-frontmatter header)))
+      (make-page :slug slug
+                 :title (or (cdr (assoc :title fm)) slug)
+                 :author (or (cdr (assoc :author fm)) "Glenn Thompson")
+                 :date (or (cdr (assoc :date fm)) "")
+                 :tags (cdr (assoc :tags fm))
+                 :markdown-body body
+                 :html-body (render-markdown body)
+                 :filepath filepath))))
 
 (defun load-all-pages ()
   "Load all markdown files from the content directory.
@@ -135,9 +131,6 @@ Returns a hash table keyed by slug."
 ;;; -------------------------------------------------------
 ;;; Global page registry
 ;;; -------------------------------------------------------
-
-(defvar *pages* (make-hash-table :test 'equal)
-  "Hash table of all loaded pages, keyed by slug.")
 
 (defun reload-content ()
   "Reload all pages from disk."

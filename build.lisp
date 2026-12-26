@@ -8,17 +8,20 @@
 
 (require :asdf)
 
-;; Load the system
-(ql:quickload :sleevenotes)
+(let ((root (uiop:getcwd)))
+  (dolist (name '("Fluxion" "kairos"))
+    (let ((dir (truename (or (uiop:getenv (format nil "~:@(~A~)_ROOT" name))
+                             (format nil "../~A/" name)))))
+      (push dir asdf:*central-registry*)
+      (assert (equal dir (truename (asdf:system-source-directory (string-downcase name)))))))
+  (asdf:load-asd (merge-pathnames "sleevenotes.asd" root)))
+(if (find-package :quicklisp)
+    (uiop:symbol-call :quicklisp :quickload :sleevenotes :silent t)
+    (asdf:load-system :sleevenotes))
 
 ;; Build the executable
 (sb-ext:save-lisp-and-die
- "sleevenotes"
+ (or (uiop:getenv "SLEEVENOTES_BUILD") "sleevenotes")
  :executable t
- :toplevel (lambda ()
-             (sleevenotes:start-site :port 6001 :server :hunchentoot)
-             ;; Keep the process alive
-             (bt:join-thread (find-if (lambda (th)
-                                        (search "hunchentoot" (bt:thread-name th)))
-                                      (bt:all-threads))))
+ :toplevel #'sleevenotes::main
  :compression t)

@@ -1,29 +1,33 @@
 # Sleevenotes.cc
 
-A music blog and review site built with Common Lisp and the [Fluxion](https://github.com/parenworks/Fluxion) web framework.
+A music blog and review site built with Common Lisp, [Fluxion](https://github.com/parenworks/Fluxion)
+and an in-memory [Kairos](https://github.com/parenworks/kairos) catalogue.
+The editorial source is Markdown. No database service or browser session is required.
 
 ## Running locally
 
-```bash
-sbcl --eval '(ql:quickload :sleevenotes)' \
-     --eval '(sleevenotes:start-site :port 6001)'
-```
-
-Then visit http://localhost:6001
-
-## Building a standalone binary
+From the project root with SBCL and Quicklisp, use sibling checkouts
+`../Fluxion/` and `../kairos/` (tested with `a615ea9` and `c5346fd`).
+To select other checkouts set `FLUXION_ROOT` and `KAIROS_ROOT` to absolute
+directory paths including the trailing slash.
 
 ```bash
-sbcl --load build.lisp
+sbcl --non-interactive --load build.lisp
+PORT=6001 ./sleevenotes
 ```
 
-This produces a `sleevenotes` executable in the project root. Run it with:
+The executable listens on loopback at http://127.0.0.1:6001 by default.
+Set `SLEEVENOTES_BUILD` at build time for a different output path.
+Always run the binary from the directory containing `content/` and `static/`.
+The server uses Fluxion's Hunchentoot transport, router, static file handler
+and HTML renderer. Normal links work with JavaScript disabled and support
+browser history and independent tabs. The catalogue filter is local to the page.
+
+With Chromium installed, check the running preview:
 
 ```bash
-./sleevenotes
+uv run --no-project --with playwright python tools/check.py http://127.0.0.1:6001
 ```
-
-It serves on port 6001 by default.
 
 ## Deploying to a VPS with systemd
 
@@ -56,10 +60,25 @@ tags: tag1, tag2
 # Markdown content here...
 ```
 
+The homepage features the most recent dated review. `/index` still serves the
+original introduction. For a new album, add `[Artist - Title](slug) - Summary`
+to `content/albums.md` and a matching `content/slug.md` with an ISO review
+date. Restart to rebuild the catalogue. Each review becomes one Kairos
+transaction in editorial date order. `/albums/2024` uses the basis at the
+last review that year and includes earlier reviews. These cuts reconstruct
+which reviews were listed by date, not past revisions of the prose.
+The SN numbers are positions in that chronology, not record label identifiers.
+
+The jackets are original Sleevenotes illustrations, not the records' official
+artwork. To add one, extend the list in `tools/press.py` and run the command
+in its docstring. Records without an illustration use the house label.
+The locally served fonts carry their licences in `static/fonts/`.
+
 ## Structure
 
 - `src/package.lisp` — Package definition
 - `src/content.lisp` — Markdown loader and frontmatter parser
+- `src/catalogue.lisp` - Kairos album index and year-end views
 - `src/layout.lisp` — Site layout, navigation, page rendering
 - `src/routes.lisp` — URL routes
 - `src/main.lisp` — Start/stop entry points

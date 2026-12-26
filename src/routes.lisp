@@ -13,68 +13,47 @@
 (defvar *app* nil
   "The Fluxion application instance.")
 
-;;; -------------------------------------------------------
-;;; 404 handler
-;;; -------------------------------------------------------
+(defun respond (status html)
+  (list status '(:content-type "text/html; charset=utf-8"
+                 :content-security-policy "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+                 :referrer-policy "no-referrer")
+        (list html)))
 
-(defun not-found-handler (app session env)
-  "Default 404 handler — renders the not-found page."
-  (declare (ignore app env))
-  (handler-case
-      (list 404
-            '(:content-type "text/html")
-            (list (render-not-found-page session)))
-    (error (e)
-      (format t "Error rendering 404: ~A~%" e)
-      (list 404 '(:content-type "text/html")
-            (list "<html><body><h2>404 Not Found</h2></body></html>")))))
-
-;;; -------------------------------------------------------
-;;; Route setup
-;;; -------------------------------------------------------
+(defun missing (app session env)
+  (declare (ignore app session env))
+  (respond 404 (document "Not found" nil
+                         (spinneret:with-html-string
+                           (:section :class "prose"
+                             (:h1 "Record not found")
+                             (:a :href "/albums" "Browse all albums"))))))
 
 (defun setup-routes ()
-  "Create the router and register all routes."
-  (setf *router* (make-router :not-found-handler #'not-found-handler))
+  (setf *router* (make-router :not-found-handler #'missing))
+  (defroute *router* :get "/" (app session env &key params)
+    (declare (ignore app session env params))
+    (respond 200 (home-page)))
+  (defroute *router* :get "/albums/:year" (app session env &key params)
+    (let ((year (cdr (assoc :year params))))
+      (if (assoc year (catalogue-cuts *catalogue*) :test #'equal)
+          (respond 200 (albums-page year))
+          (missing app session env))))
+  (defroute *router* :get "/:slug" (app session env &key params)
+    (let* ((slug (cdr (assoc :slug params)))
+           (page (get-page slug)))
+      (cond ((equal slug "albums") (respond 200 (albums-page)))
+            (page (respond 200 (article-page page)))
+            (t (missing app session env))))))
 
-  ;; Home page
-  (add-route *router* :get "/"
-    (lambda (app session env &key params)
-      (declare (ignore app env params))
-      (handler-case
-          (progn
-            (setup-shell session "index")
-            (list 200
-                  '(:content-type "text/html")
-                  (list (render-app-page session))))
-        (error (e)
-          (format t "Error serving index: ~A~%" e)
-          (list 500 '(:content-type "text/html")
-                (list "<html><body><h2>Server Error</h2></body></html>"))))))
-
-  ;; Any single-segment path — try to serve a content page by slug
-  (add-route *router* :get "/:slug"
-    (lambda (app session env &key params)
-      (declare (ignore app env))
-      (handler-case
-          (let ((slug (cdr (assoc :slug params))))
-            (if (get-page slug)
-                (progn
-                  (setup-shell session slug)
-                  (list 200
-                        '(:content-type "text/html")
-                        (list (render-app-page session))))
-                ;; Page not found — let the 404 handler deal with it
-                (list 404
-                      '(:content-type "text/html")
-                      (list (render-not-found-page session)))))
-        (error (e)
-          (format t "Error serving page ~S: ~A~%" (cdr (assoc :slug params)) e)
-          (list 500 '(:content-type "text/html")
-                (list "<html><body><h2>Server Error</h2></body></html>"))))))
-
-  *router*)
-
-;;; Evaluate at load time
-(eval-when (:load-toplevel :execute)
-  (setup-routes))
+(defun public-routes (app handler)
+  ;; All readers can share a catalogue. Dispatch GETs before allocating a
+  ;; Fluxion session so tabs, deep links and browser history stay independent.
+  (lambda (env)
+    (let ((path (getf env :path-info))
+          (method (getf env :request-method))
+          (spinneret:*html-style* :tree))
+      (cond ((not (member method '(:get :head)))
+             '(405 (:content-type "text/plain" :allow "GET, HEAD") ("Read only")))
+            ((equal path "/favicon.ico")
+             '(302 (:location "/static/label.svg") nil))
+            ((eql 0 (search "/static/" path)) (funcall handler env))
+            (t (dispatch-route *router* app nil (list* :request-method :get env)))))))
